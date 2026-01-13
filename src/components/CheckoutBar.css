@@ -1,0 +1,132 @@
+/* src/components/CheckoutBar.css */
+
+.checkout-bar {
+  /* Fixed positioning at bottom */
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  
+  /* Height: 80px / 393 * 100 = 20.36vw */
+  height: 20.36vw;
+  
+  /* Glassmorphism */
+  background-color: rgba(254, 252, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  /* Border & Z-index */
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  z-index: 200;
+
+  /* Layout */
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Space for side items */
+  
+  /* Padding: 16px / 393 * 100 = 4.07vw */
+  padding: 0 4.07vw;
+  box-sizing: border-box;
+}
+
+/* --- Left: Item Count --- */
+.item-count {
+  font-family: 'Outfit', sans-serif;
+  font-size: 4.07vw; /* 16px */
+  font-weight: 500;
+  color: #707070;
+}
+
+/* --- Center: Checkout Button (Absolutely Centered) --- */
+.checkout-button {
+  /* Absolute positioning to guarantee perfect center */
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+  /* Size: Width ~204px, Height 40px */
+  width: 51.91vw;
+  height: 10.18vw;
+
+  /* Styling */
+  background-color: #F0F0F0;
+  border-radius: 2.04vw;
+  border: none;
+  cursor: pointer;
+
+  /* Text Styling */
+  font-family: 'Outfit', sans-serif;
+  font-size: 5.09vw; /* 20px */
+  font-weight: 600;
+  color: #707070;
+
+  /* Centering text inside button */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap; 
+}
+
+.checkout-button:hover {
+  background-color: #E5E7EB;
+  transform: translateX(-50%) scale(1.02);
+}
+
+.checkout-button:active {
+  transform: translateX(-50%) scale(0.98);
+}
+
+/* --- Right: Total Amount (NEW UNIQUE CLASS) --- */
+.cb-total-amount {
+  font-family: 'Outfit', sans-serif;
+  font-size: 4.07vw; /* 16px - Guaranteed to stick */
+  font-weight: 600;
+  color: #111111;
+  
+  display: flex;
+  align-items: baseline;
+  line-height: 1;
+}
+
+/* --- Currency Superscript (NEW UNIQUE CLASS) --- */
+.cb-currency-super {
+  font-size: 2.54vw; /* 10px */
+  font-weight: 600;
+  margin-right: 0.5vw;
+  position: relative;
+  top: -0.5vw;
+  color: #111111;
+}
+
+/* --- Desktop/Tablet Overrides --- */
+@media (min-width: 768px) {
+  .checkout-bar {
+    height: 80px; 
+    padding: 0 24px;
+    max-width: 600px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .item-count {
+    font-size: 16px;
+  }
+
+  .checkout-button {
+    width: 220px;
+    height: 40px;
+    border-radius: 8px;
+    font-size: 20px;
+  }
+
+  /* Updated desktop overrides for new class names */
+  .cb-total-amount {
+    font-size: 16px;
+  }
+
+  .cb-currency-super {
+    font-size: 10px;
+    top: -2px;
+  }
+}

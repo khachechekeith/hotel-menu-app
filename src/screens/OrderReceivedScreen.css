@@ -1,0 +1,375 @@
+/* src/screens/OrderReceivedScreen.css */
+
+/* --- 1. MAIN CONTAINER (Fixed positioning like ReviewOrderScreen) --- */
+.order-received-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #FAFAFA;
+  font-family: 'Outfit', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  padding-bottom: calc((160 / 393) * 100vw); /* Increased from 120 to 160 */
+}
+
+/* Tablet/Desktop Fixed Fallback */
+@media (min-width: 768px) {
+  .order-received-container {
+    max-width: 600px;
+    margin: 0 auto;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    padding-bottom: 160px; /* Increased from 120 to 160 */
+  }
+}
+
+/* --- 2. ICON SECTION --- */
+.or-icon-wrapper {
+  /* Top Margin: 104px */
+  margin-top: calc((104 / 393) * 100vw);
+  /* Bottom Margin: 24px */
+  margin-bottom: calc((24 / 393) * 100vw);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--brand-color);
+}
+
+.or-icon-svg {
+  /* Size: 110px */
+  width: calc((110 / 393) * 100vw);
+  height: calc((110 / 393) * 100vw);
+}
+
+@media (min-width: 768px) {
+  .or-icon-wrapper {
+    margin-top: 104px;
+    margin-bottom: 24px;
+  }
+  .or-icon-svg {
+    width: 110px;
+    height: 110px;
+  }
+}
+
+/* --- 3. TEXT HEADERS --- */
+.or-title {
+  /* Font: 32px - matches other screen titles */
+  font-size: calc((32 / 393) * 100vw);
+  font-weight: 700;
+  color: #111111;
+  text-align: center;
+  margin: 0;
+  /* Bottom Margin: 16px */
+  margin-bottom: calc((16 / 393) * 100vw);
+}
+
+.or-subtitle {
+  /* Font: 16px */
+  font-size: calc((16 / 393) * 100vw);
+  color: #707070;
+  text-align: center;
+  margin: 0;
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  .or-title {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+  .or-subtitle {
+    font-size: 16px;
+  }
+}
+
+/* --- 4. RECEIPT CARD (Fixed width like payment cards) --- */
+.receipt-card {
+  background-color: #EEF0EF; /* Changed from #F3F4F6 to match other cards */
+  border-radius: calc((16 / 393) * 100vw);
+  margin-top: calc((40 / 393) * 100vw);
+  
+  /* WIDTH: Match payment card width - 361px */
+  width: calc((361 / 393) * 100vw);
+  max-width: calc((361 / 393) * 100vw);
+  
+  /* INNER PADDING: 32px on all sides */
+  padding: calc((32 / 393) * 100vw);
+  
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .receipt-card {
+    border-radius: 16px;
+    margin-top: 40px;
+    width: 361px;
+    max-width: 361px;
+    padding: 32px;
+  }
+}
+
+/* --- ITEM LIST --- */
+.receipt-items {
+  display: flex;
+  flex-direction: column;
+  /* Gap between items: 24px (from item name to next category) */
+  gap: calc((24 / 393) * 100vw);
+  /* Bottom space before divider: 40px */
+  margin-bottom: calc((40 / 393) * 100vw);
+}
+
+@media (min-width: 768px) {
+  .receipt-items {
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+}
+
+.receipt-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Give both columns equal space */
+  grid-template-rows: auto auto;
+  column-gap: calc((16 / 393) * 100vw);
+  row-gap: calc((4 / 393) * 100vw);
+  align-items: start;
+  width: 100%; /* Ensure full width */
+}
+
+@media (min-width: 768px) {
+  .receipt-item {
+    column-gap: 16px;
+    row-gap: 4px;
+  }
+}
+
+.item-info-group {
+  /* No longer needed - using grid directly */
+  display: contents;
+}
+
+.item-category {
+  /* Font: 14px */
+  font-size: calc((14 / 393) * 100vw);
+  color: #9CA3AF;
+  line-height: 1.2;
+  margin: 0;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+@media (min-width: 768px) {
+  .item-category {
+    font-size: 14px;
+  }
+}
+
+.item-name {
+  /* Font: 16px */
+  font-size: calc((16 / 393) * 100vw);
+  font-weight: 600;
+  color: #1F2937;
+  margin: 0;
+  grid-column: 1;
+  grid-row: 2;
+}
+
+@media (min-width: 768px) {
+  .item-name {
+    font-size: 16px;
+  }
+}
+
+.item-price {
+  /* Font: 24px */
+  font-size: calc((24 / 393) * 100vw);
+  font-weight: 600;
+  color: #111111;
+  display: flex;
+  align-items: baseline;
+  line-height: 1;
+  /* Price spans both rows and centers vertically */
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  justify-self: end; /* Align to right side of grid cell */
+}
+
+@media (min-width: 768px) {
+  .item-price {
+    font-size: 24px;
+  }
+}
+
+.item-price .price-currency {
+  font-size: calc((12 / 393) * 100vw); /* Superscript size */
+  font-weight: 600;
+  color: #111111;
+  margin-right: calc((2 / 393) * 100vw);
+  position: relative;
+  top: calc((-4 / 393) * 100vw); /* Raised position */
+}
+
+@media (min-width: 768px) {
+  .item-price .price-currency {
+    font-size: 12px;
+    margin-right: 2px;
+    top: -4px;
+  }
+}
+
+.item-price .price-amount {
+  font-size: calc((24 / 393) * 100vw);
+  font-weight: 600;
+  color: #111111;
+  line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .item-price .price-amount {
+    font-size: 24px;
+  }
+}
+
+/* --- DIVIDER --- */
+.receipt-divider {
+  height: 1px;
+  background-color: #D1D5DB;
+  width: 100%;
+  border: none;
+  margin: 0;
+  /* Bottom margin: 32px (H32 from design) */
+  margin-bottom: calc((32 / 393) * 100vw);
+}
+
+@media (min-width: 768px) {
+  .receipt-divider {
+    margin-bottom: 32px;
+  }
+}
+
+/* --- TOTAL SECTION --- */
+.receipt-total {
+  /* No top margin since divider has bottom margin */
+  margin-top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* The card already has 32px padding, so content naturally sits at correct position */
+}
+
+.total-label {
+  /* Font: 32px - Updated from 24px */
+  font-size: calc((32 / 393) * 100vw);
+  font-weight: 700;
+  color: #707070;
+}
+
+@media (min-width: 768px) {
+  .total-label {
+    font-size: 32px;
+  }
+}
+
+.total-amount {
+  /* Font: 32px */
+  font-size: calc((32 / 393) * 100vw);
+  font-weight: 700;
+  color: #111111;
+  display: flex;
+  align-items: baseline;
+  line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .total-amount {
+    font-size: 32px;
+  }
+}
+
+.total-amount .price-currency {
+  font-size: calc((16 / 393) * 100vw); /* Superscript size for 32px text */
+  font-weight: 700;
+  color: #111111;
+  margin-right: calc((4 / 393) * 100vw);
+  position: relative;
+  top: calc((-6 / 393) * 100vw); /* Raised position */
+}
+
+@media (min-width: 768px) {
+  .total-amount .price-currency {
+    font-size: 16px;
+    margin-right: 4px;
+    top: -6px;
+  }
+}
+
+/* --- FOOTER BUTTON (Fixed at bottom) --- */
+.or-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #FAFAFA;
+  z-index: 100;
+  /* box-shadow: 0 -4px 24px rgba(0,0,0,0.08); ← REMOVED shadow */
+  padding: calc((16 / 393) * 100vw) calc((16 / 393) * 100vw) calc((32 / 393) * 100vw);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .or-footer {
+    max-width: 600px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 16px 16px 32px;
+  }
+}
+
+.back-home-btn {
+  width: calc((188 / 393) * 100vw); /* Updated from 361px to 188px to match Checkout */
+  max-width: calc((188 / 393) * 100vw);
+  height: calc((40 / 393) * 100vw);
+  background-color: var(--brand-color);
+  color: #FAFAFA; /* Changed from white to #FAFAFA for consistency */
+  border: none;
+  border-radius: calc((8 / 393) * 100vw);
+  font-family: 'Outfit', sans-serif;
+  font-size: calc((20 / 393) * 100vw); /* Updated from 16px to 20px */
+  font-weight: 700; /* Updated from 600 to 700 (bold) */
+  cursor: pointer;
+  outline: none !important;
+  transition: all 0.3s ease; /* Added smooth transition like Checkout */
+  margin: 0 auto; /* Ensure perfect centering */
+  display: flex; /* ✅ Add flexbox for perfect text centering */
+  align-items: center; /* ✅ Center text vertically */
+  justify-content: center; /* ✅ Center text horizontally */
+}
+
+@media (min-width: 768px) {
+  .back-home-btn {
+    width: 188px; /* Updated from 361px to 188px */
+    max-width: 188px;
+    height: 40px;
+    border-radius: 8px;
+    font-size: 20px; /* Updated from 16px to 20px */
+    margin: 0 auto; /* Ensure perfect centering on tablet */
+  }
+}
+
+/* Reset Outlines */
+button:focus,
+button:active {
+  outline: none !important;
+}

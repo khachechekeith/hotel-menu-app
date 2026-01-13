@@ -1,0 +1,91 @@
+/* src/components/LoadingScreen.css - RESPONSIVE LOADING OVERLAY */
+
+/* --- OVERLAY (Full screen with solid background) --- */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #FEFCFF; /* ✅ Solid soft white background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* Above everything */
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* --- CONTENT WRAPPER --- */
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc((24 / 393) * 100vw); /* Gap between loader and text */
+}
+
+@media (min-width: 768px) {
+  .loading-content {
+    gap: 24px;
+  }
+}
+
+/* --- LOADER ANIMATION - Three Dot Bouncing --- */
+.loader {
+  width: calc((72 / 393) * 100vw); /* Responsive: 60px base */
+  aspect-ratio: 2; /* Width is 2x height */
+  --_g: no-repeat radial-gradient(circle closest-side, var(--brand-color) 90%, #0000); /* Use brand color */
+  background: 
+    var(--_g) 0%   50%,
+    var(--_g) 50%  50%,
+    var(--_g) 100% 50%;
+  background-size: calc(100%/3) 50%;
+  animation: l3 1s infinite linear;
+}
+
+@media (min-width: 768px) {
+  .loader {
+    width: 60px; /* Fixed size on tablets */
+  }
+}
+
+@keyframes l3 {
+  20% { background-position: 0%   0%, 50%  50%, 100%  50%; }
+  40% { background-position: 0% 100%, 50%   0%, 100%  50%; }
+  60% { background-position: 0%  50%, 50% 100%, 100%   0%; }
+  80% { background-position: 0%  50%, 50%  50%, 100% 100%; }
+}
+
+/* --- LOADING TEXT --- */
+.loading-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: calc((16 / 393) * 100vw);
+  font-weight: 500;
+  color: #707070;
+  margin: 0;
+  text-align: center;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+  .loading-text {
+    font-size: 16px;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}

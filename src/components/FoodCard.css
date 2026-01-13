@@ -1,0 +1,319 @@
+/* PURE VW SCALING - Based on 393px design width */
+
+.food-card {
+  width: 91.6vw; /* 360px / 393 */
+  margin: 0 auto;
+  min-height: 130vw; /* Increased from 125.19vw to give more space for buttons */
+  background-color: #F0F0F0;
+  border-radius: 6.11vw; /* 24px / 393 */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .food-card {
+    width: 540px; /* Fixed width on tablets (360 * 1.5) */
+    min-height: 738px; /* Fixed height on tablets (492 * 1.5) */
+    border-radius: 36px;
+  }
+}
+
+.card-image {
+  width: 100%;
+  height: 75.32vw; /* 296px / 393 */
+  object-fit: cover;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .card-image {
+    height: 444px; /* 296px * 1.5 */
+  }
+}
+
+.card-content {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  padding-bottom: 4.07vw; /* 16px / 393 */
+}
+
+@media (min-width: 768px) {
+  .card-content {
+    padding-bottom: 24px;
+  }
+}
+
+.card-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 8.14vw; /* 32px / 393 */
+  font-weight: 600;
+  color: #111111;
+  margin: 6.11vw 0 0 7.89vw; /* 24px 0 0 31px / 393 */
+  line-height: 1.1;
+}
+
+@media (min-width: 768px) {
+  .card-title {
+    font-size: 48px; /* 32px * 1.5 */
+    margin: 36px 0 0 46px;
+  }
+}
+
+.card-desc {
+  font-family: 'Outfit', sans-serif;
+  font-size: 4.07vw; /* 16px / 393 */
+  font-weight: 400;
+  color: #707070;
+  margin: 2.04vw 7.89vw 0 7.89vw; /* 8px 31px 0 31px / 393 */
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .card-desc {
+    font-size: 24px; /* 16px * 1.5 */
+    margin: 12px 46px 0 46px;
+  }
+}
+
+.action-btn-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 6.11vw; /* 24px / 393 */
+  margin-bottom: 6.11vw; /* Increased from 4.07vw to give more space */
+  min-height: 14vw; /* Increased to ensure enough space */
+  padding: 0 2vw; /* Increased padding */
+}
+
+/* Add to Order Button */
+.add-btn {
+  width: 67.68vw; /* 266px / 393 */
+  min-width: 220px; /* Ensure button is never too narrow */
+  max-width: 90vw; /* Prevent overflow on small screens */
+  height: 10.18vw; /* 40px / 393 */
+  min-height: 40px; /* Minimum height in pixels */
+  background-color: var(--brand-color);
+  border-radius: 2.04vw; /* 8px / 393 */
+  max-border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2.5vw; /* Reduced padding to fit content better */
+  box-sizing: border-box;
+}
+
+/* Unavailable state */
+.add-btn.unavailable {
+  background-color: #707070; /* Grey background */
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.add-btn.unavailable .add-btn-text {
+  color: #FAFAFA; /* Soft white text */
+}
+
+.add-btn.unavailable .btn-divider {
+  background-color: rgba(254, 252, 255, 0.5); /* Soft white divider */
+}
+
+.add-btn-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 5.09vw; /* 20px / 393 */
+  min-font-size: 18px;
+  font-weight: 600; /* Semibold */
+  color: #FAFAFA;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: 4.07vw; /* 16px gap / 393 */
+  justify-content: center;
+}
+
+.btn-divider {
+  width: 0.76vw; /* 3px / 393 */
+  min-width: 3px;
+  height: 5.09vw; /* 20px / 393 */
+  min-height: 20px;
+  background-color: rgba(255, 255, 255, 1.0); /* Solid white */
+  flex-shrink: 0;
+  margin: 0; /* No margin - gap handles spacing */
+}
+
+.currency-superscript {
+  font-size: 3.05vw; /* 12px / 393 - proportional to 20px */
+  min-font-size: 11px;
+  position: relative;
+  top: -0.5vw;
+  margin-right: 0.51vw; /* 2px / 393 */
+  flex-shrink: 0;
+}
+
+/* Active Group (Amount Picker + Bin) */
+.active-group {
+  display: flex;
+  align-items: center;
+  gap: 2.54vw; /* 10px / 393 */
+  justify-content: center; /* Center the group */
+  width: 100%;
+  max-width: 90vw; /* Prevent overflow */
+}
+
+.amount-picker {
+  width: 36.13vw; /* 142px / 393 */
+  min-width: 120px; /* Minimum width to prevent squashing */
+  height: 10.18vw; /* 40px / 393 */
+  min-height: 40px; /* Minimum height in pixels */
+  background-color: var(--brand-color);
+  border-radius: 2.04vw; /* 8px / 393 */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4.07vw; /* 16px / 393 */
+  flex-shrink: 0; /* Prevent shrinking */
+}
+
+.picker-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 5.09vw; /* 20px / 393 */
+  font-weight: 600;
+  color: #FAFAFA;
+  line-height: 1;
+  min-width: 7.63vw; /* 30px / 393 - increased for larger text */
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.icon-minus,
+.icon-plus {
+  width: 6.11vw; /* 24px / 393 */
+  min-width: 20px; /* Minimum size */
+  height: 6.11vw;
+  min-height: 20px; /* Minimum size */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.icon-minus svg,
+.icon-plus svg {
+  width: 100%;
+  height: 100%;
+  min-width: 18px; /* Ensure SVG is visible */
+  min-height: 18px;
+}
+
+.bin-btn {
+  width: 10.18vw; /* 40px / 393 */
+  min-width: 40px; /* Minimum size to always be visible */
+  height: 10.18vw;
+  min-height: 40px; /* Minimum size to always be visible */
+  background-color: #707070;
+  border-radius: 2.04vw; /* 8px / 393 */
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.bin-btn svg {
+  width: 4.07vw; /* 16px / 393 */
+  min-width: 14px; /* Ensure icon is always visible */
+  height: auto;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 360px) {
+  .add-btn {
+    min-width: 200px;
+    padding: 0 2vw;
+  }
+  
+  .add-btn-text {
+    font-size: 4.5vw; /* Slightly smaller for very small screens */
+    gap: 3.5vw; /* Adjusted gap */
+  }
+  
+  .btn-divider {
+    margin: 0;
+  }
+  
+  .currency-superscript {
+    font-size: 2.8vw;
+  }
+}
+
+/* Responsive adjustments for very large screens (tablets) */
+@media (min-width: 768px) {
+  .add-btn {
+    width: 399px; /* 266px * 1.5 */
+    height: 60px; /* 40px * 1.5 */
+    border-radius: 12px; /* 8px * 1.5 */
+    padding: 0 18px; /* 12px * 1.5 */
+  }
+  
+  .add-btn-text {
+    font-size: 30px; /* 20px * 1.5 */
+    gap: 24px; /* 16px * 1.5 */
+  }
+  
+  .btn-divider {
+    width: 4.5px; /* 3px * 1.5 */
+    height: 30px; /* 20px * 1.5 */
+    margin: 0; /* 0 * 1.5 */
+  }
+  
+  .currency-superscript {
+    font-size: 18px; /* 12px * 1.5 */
+    margin-right: 3px; /* 2px * 1.5 */
+  }
+  
+  .amount-picker {
+    width: 213px; /* 142px * 1.5 */
+    height: 60px; /* 40px * 1.5 */
+    border-radius: 12px; /* 8px * 1.5 */
+    padding: 0 24px; /* 16px * 1.5 */
+  }
+  
+  .picker-text {
+    font-size: 30px; /* 20px * 1.5 */
+  }
+  
+  .icon-minus,
+  .icon-plus {
+    width: 36px; /* 24px * 1.5 */
+    height: 36px;
+  }
+  
+  .bin-btn {
+    width: 60px; /* 40px * 1.5 */
+    height: 60px;
+    border-radius: 12px; /* 8px * 1.5 */
+  }
+  
+  .bin-btn svg {
+    width: 24px; /* 16px * 1.5 */
+  }
+  
+  .active-group {
+    gap: 15px; /* 10px * 1.5 */
+  }
+  
+  .action-btn-container {
+    margin-top: 36px; /* 24px * 1.5 */
+    margin-bottom: 36px; /* 24px * 1.5 */
+  }
+}

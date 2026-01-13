@@ -1,0 +1,141 @@
+/* STICKY CATEGORY PICKER */
+
+.category-scroll-container {
+  display: flex;
+  align-items: center;
+  gap: 4.07vw;
+
+  overflow-x: auto;
+  width: 100%;
+
+  padding: 2.04vw 4.08vw;
+  /* ✅ Equal top and bottom: 8px / 393 */
+  box-sizing: border-box;
+
+  /* Add bottom margin for gap with food cards */
+  margin-bottom: 2.04vw;
+  /* 24px / 393 */
+
+  /* STICKY - sticks to top of .app-container */
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  /* Frosted glass effect */
+  background-color: rgba(254, 252, 255, 0.15);
+  /* 85% opacity soft white */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  /* Smooth hide/show on scroll */
+  transition: transform 0.3s ease-in-out;
+
+  /* Hide scrollbar */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.category-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide when scrolling down */
+.category-scroll-container.hidden {
+  transform: translateY(-100%);
+}
+
+@media (min-width: 768px) {
+  .category-scroll-container {
+    gap: 24px;
+    padding: 8px 16px;
+    /* ✅ Equal top and bottom: 8px */
+    margin-bottom: 36px;
+    /* 24px * 1.5 for tablets */
+  }
+}
+
+.category-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  width: auto;
+
+  padding: 2.04vw 5.09vw;
+  border-radius: 2.04vw;
+
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+
+  font-family: 'Outfit', sans-serif;
+  font-size: 3.82vw;
+  font-weight: 500;
+  cursor: pointer;
+
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  background-color: #F3F4F6;
+  color: #4B5563;
+
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+@media (min-width: 768px) {
+  .category-btn {
+    padding: 12px 30px;
+    border-radius: 12px;
+    font-size: 22px;
+  }
+}
+
+.category-btn.active {
+  background-color: var(--brand-color);
+  color: #FAFAFA;
+  font-weight: 600;
+  transform: scale(1.02);
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.category-btn:hover:not(.active) {
+  background-color: #E5E7EB;
+  transform: scale(1.01);
+}
+
+.category-btn:focus {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.category-btn:active {
+  transform: scale(0.98);
+  outline: none !important;
+  border: none !important;
+}
+
+/* Add to your CategoryPicker.css */
+.sticky-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background-color: #FAFAFA;
+  will-change: transform;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Add hardware acceleration */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.sticky-wrapper.hidden {
+  transform: translateY(-100%);
+}
+
+.sticky-wrapper.visible {
+  transform: translateY(0);
+}

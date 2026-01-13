@@ -1,0 +1,516 @@
+/* src/screens/ReviewOrderScreen.css - EXACT MENUSCREEN APPROACH */
+
+/* --- 1. LAYOUT CONTAINER --- */
+.review-order-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  max-width: 100vw;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: #FAFAFA;
+  font-family: 'Outfit', sans-serif;
+  z-index: 10;
+  padding-bottom: calc((240 / 393) * 100vw); /* VW units */
+  box-sizing: border-box;
+}
+
+/* Tablet: fixed pixels like MenuScreen */
+@media (min-width: 768px) {
+  .review-order-container {
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    padding-bottom: 240px; /* Fixed pixels */
+  }
+}
+
+/* --- 2. HEADER --- */
+.review-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: calc((64 / 393) * 100vw) calc((16 / 393) * 100vw) calc((24 / 393) * 100vw) calc((16 / 393) * 100vw); /* VW units */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .review-header {
+    padding: 64px 32px 24px 32px; /* Fixed pixels */
+  }
+}
+
+.back-arrow {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: calc((24 / 393) * 100vw); /* VW units */
+  outline: none !important;
+}
+
+@media (min-width: 768px) {
+  .back-arrow {
+    left: 32px; /* Fixed pixels */
+  }
+}
+
+.back-arrow:focus,
+.back-arrow:active {
+  outline: none !important;
+}
+
+.back-arrow svg {
+  width: calc((16 / 393) * 100vw); /* VW units */
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .back-arrow svg {
+    width: 16px; /* Fixed pixels */
+    height: 13.33px;
+  }
+}
+
+.review-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: calc((32 / 393) * 100vw); /* VW units */
+  font-weight: 600;
+  color: #707070;
+  margin: 0;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .review-title {
+    font-size: 32px; /* Fixed pixels */
+  }
+}
+
+/* --- 3. SCROLLING LIST --- */
+.order-items {
+  padding: 0 calc((16 / 393) * 100vw); /* VW units */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc((12 / 393) * 100vw); /* VW units */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .order-items {
+    padding: 0 16px; /* Fixed pixels */
+    gap: 8px;
+  }
+}
+
+/* --- CARD WITH 3-COLUMN GRID LAYOUT --- */
+.order-card {
+  background-color: #EEF0EF;
+  border-radius: calc((12 / 393) * 100vw); /* VW units */
+  width: 100%;
+  max-width: calc((361 / 393) * 100vw); /* VW units */
+  min-height: calc((140 / 393) * 100vw); /* VW units */
+  padding: calc((16 / 393) * 100vw); /* VW units */
+  box-sizing: border-box;
+  
+  display: grid;
+  grid-template-columns: calc((108 / 393) * 100vw) 1fr auto; /* VW units */
+  grid-template-rows: auto auto auto;
+  gap: 0 calc((16 / 393) * 100vw); /* VW units */
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .order-card {
+    border-radius: 12px; /* Fixed pixels */
+    max-width: 361px;
+    min-height: 140px;
+    padding: 16px;
+    grid-template-columns: 108px 1fr auto;
+    gap: 0 16px;
+  }
+}
+
+.order-image {
+  width: calc((108 / 393) * 100vw); /* VW units */
+  height: calc((108 / 393) * 100vw); /* VW units */
+  border-radius: calc((8 / 393) * 100vw); /* VW units */
+  object-fit: cover;
+  grid-column: 1;
+  grid-row: 1 / 4;
+}
+
+@media (min-width: 768px) {
+  .order-image {
+    width: 108px; /* Fixed pixels */
+    height: 108px;
+    border-radius: 8px;
+  }
+}
+
+.order-info {
+  display: contents;
+}
+
+.order-category {
+  font-size: calc((16 / 393) * 100vw); /* VW units */
+  font-weight: 400;
+  color: #707070;
+  margin: 0 0 0px 0;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: visible;
+  grid-column: 2 / 4;
+  grid-row: 1;
+}
+
+@media (min-width: 768px) {
+  .order-category {
+    font-size: 12px; /* Fixed pixels */
+  }
+}
+
+.order-name {
+  font-size: calc((16 / 393) * 100vw); /* VW units */
+  font-weight: 600;
+  color: #111111;
+  margin: 0 0 calc((12 / 393) * 100vw) 0; /* VW units */
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  grid-column: 2 / 4;
+  grid-row: 2;
+}
+
+@media (min-width: 768px) {
+  .order-name {
+    font-size: 16px; /* Fixed pixels */
+    margin: 0 0 12px 0;
+  }
+}
+
+.order-price {
+  display: flex;
+  align-items: flex-start;
+  line-height: 1;
+  margin: 0;
+  grid-column: 2;
+  grid-row: 3;
+  align-self: start;
+}
+
+.price-currency {
+  font-size: calc((12 / 393) * 100vw); /* VW units */
+  font-weight: 600;
+  color: #111111;
+  margin-right: calc((2 / 393) * 100vw); /* VW units */
+  vertical-align: super;
+  line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .price-currency {
+    font-size: 12px; /* Fixed pixels */
+    margin-right: 2px;
+  }
+}
+
+.price-amount {
+  font-size: calc((24 / 393) * 100vw); /* VW units */
+  font-weight: 600;
+  color: #111111;
+  line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .price-amount {
+    font-size: 24px; /* Fixed pixels */
+  }
+}
+
+.order-quantity-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #707070;
+  border-radius: calc((8 / 393) * 100vw); /* VW units */
+  padding: 0 calc((6 / 393) * 100vw); /* VW units */
+  width: calc((90 / 393) * 100vw); /* VW units */
+  height: calc((32 / 393) * 100vw); /* VW units */
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+  grid-column: 3;
+  grid-row: 3;
+  align-self: start;
+}
+
+@media (min-width: 768px) {
+  .order-quantity-picker {
+    border-radius: 8px; /* Fixed pixels */
+    padding: 0 6px;
+    width: 90px;
+    height: 32px;
+  }
+}
+
+.order-quantity-picker.active {
+  background-color: var(--brand-color);
+}
+
+/* FIX: Remove ALL button outlines */
+.qty-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc((24 / 393) * 100vw); /* VW units */
+  height: 100%;
+  color: white;
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 768px) {
+  .qty-btn {
+    width: 24px; /* Fixed pixels */
+  }
+}
+
+.qty-btn:focus,
+.qty-btn:active,
+.qty-btn:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.qty-btn svg {
+  pointer-events: none;
+  outline: none !important;
+  width: calc((24 / 393) * 100vw); /* VW units */
+  height: calc((24 / 393) * 100vw);
+}
+
+@media (min-width: 768px) {
+  .qty-btn svg {
+    width: 24px; /* Fixed pixels */
+    height: 24px;
+  }
+}
+
+.qty-number {
+  font-size: calc((20 / 393) * 100vw); /* 20px / 393 - UPDATED */
+  font-weight: 600; /* Semibold - UPDATED */
+  color: #FAFAFA;
+  text-align: center;
+  min-width: calc((20 / 393) * 100vw); /* Adjusted for larger text */
+  display: inline-block;
+}
+
+@media (min-width: 768px) {
+  .qty-number {
+    font-size: 20px; /* 20px - UPDATED */
+    min-width: 20px;
+  }
+}
+
+/* --- 4. FIXED CHECKOUT FOOTER --- */
+.order-summary {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #FAFAFA;
+  z-index: 100;
+  /* box-shadow: 0 -4px 24px rgba(0,0,0,0.08); ← REMOVED */
+  padding: calc((16 / 393) * 100vw) calc((16 / 393) * 100vw) calc((32 / 393) * 100vw) calc((16 / 393) * 100vw); /* VW units */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .order-summary {
+    max-width: 600px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 16px 16px 32px; /* Fixed pixels */
+  }
+}
+
+.summary-content-wrapper {
+  width: 100%;
+  max-width: calc((361 / 393) * 100vw); /* VW units */
+}
+
+@media (min-width: 768px) {
+  .summary-content-wrapper {
+    max-width: 361px; /* Fixed pixels */
+  }
+}
+
+.summary-row:not(.total-row) {
+  display: none;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  margin-bottom: calc((24 / 393) * 100vw); /* VW units */
+}
+
+@media (min-width: 768px) {
+  .total-row {
+    margin-bottom: 24px; /* Fixed pixels */
+  }
+}
+
+.total-row .summary-label {
+  font-size: calc((16 / 393) * 100vw); /* VW units */
+  font-weight: 600;
+  color: #707070;
+  padding-bottom: calc((4 / 393) * 100vw); /* VW units */
+}
+
+@media (min-width: 768px) {
+  .total-row .summary-label {
+    font-size: 16px; /* Fixed pixels */
+    padding-bottom: 4px;
+  }
+}
+
+.total-row .amount-value {
+  font-size: calc((24 / 393) * 100vw); /* VW units */
+  font-weight: 600;
+  color: #111111;
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .total-row .amount-value {
+    font-size: 24px; /* Fixed pixels */
+  }
+}
+
+/* Ksh superscript in total */
+.total-row .amount-value .price-currency,
+.amount-currency {
+  font-size: calc((12 / 393) * 100vw); /* VW units */
+  margin-right: calc((2 / 393) * 100vw); /* VW units */
+  position: relative;
+  top: calc((-6 / 393) * 100vw); /* VW units */
+  font-weight: 600;
+  color: #111111;
+}
+
+@media (min-width: 768px) {
+  .total-row .amount-value .price-currency,
+  .amount-currency {
+    font-size: 12px; /* Fixed pixels */
+    margin-right: 2px;
+    top: -6px;
+  }
+}
+
+.payment-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: calc((16 / 393) * 100vw); /* VW units */
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .payment-buttons {
+    gap: 16px; /* Fixed pixels */
+  }
+}
+
+.pay-later-btn, .pay-now-btn {
+  height: calc((40 / 393) * 100vw); /* VW units */
+  border-radius: calc((8 / 393) * 100vw); /* VW units */
+  font-family: 'Outfit', sans-serif;
+  font-size: calc((20 / 393) * 100vw); /* 20px / 393 - UPDATED */
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none !important;
+}
+
+@media (min-width: 768px) {
+  .pay-later-btn, .pay-now-btn {
+    height: 40px; /* Fixed pixels */
+    border-radius: 8px;
+    font-size: 20px; /* 20px - UPDATED */
+  }
+}
+
+.pay-later-btn:focus,
+.pay-later-btn:active,
+.pay-now-btn:focus,
+.pay-now-btn:active {
+  outline: none !important;
+}
+
+.pay-later-btn {
+  flex: 205;
+  max-width: calc((205 / 393) * 100vw); /* Reduced to give more space to Pay Now */
+  background-color: #EEF0EF;
+  color: #707070;
+}
+
+@media (min-width: 768px) {
+  .pay-later-btn {
+    max-width: 205px; /* Reduced from 221px */
+  }
+}
+
+.pay-now-btn {
+  flex: 140;
+  max-width: calc((140 / 393) * 100vw); /* Increased from 124px for 20px text */
+  background-color: var(--brand-color);
+  color: #FAFAFA;
+}
+
+@media (min-width: 768px) {
+  .pay-now-btn {
+    max-width: 140px; /* Increased from 124px */
+  }
+}
+
+/* --- RESPONSIVE: SMALL PHONES (under 393px) --- */
+@media (max-width: 392px) {
+  .order-card {
+    max-width: calc(100vw - 32px);
+  }
+}
+
+/* Global outline fix */
+button:focus,
+button:active {
+  outline: none !important;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}

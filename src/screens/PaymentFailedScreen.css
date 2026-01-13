@@ -1,0 +1,217 @@
+/* src/screens/PaymentFailedScreen.css - RESPONSIVE WITH VW + FIXED PIXELS */
+
+/* --- CONTAINER --- */
+.payment-failed-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #FAFAFA;
+  font-family: 'Outfit', sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .payment-failed-container {
+    max-width: 600px;
+    margin: 0 auto;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* --- HEADER --- */
+.pf-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: calc((24 / 393) * 100vw) calc((24 / 393) * 100vw) 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .pf-header {
+    padding: 24px 24px 0;
+  }
+}
+
+.pf-close-btn {
+  background: none;
+  border: none;
+  padding: calc((10 / 393) * 100vw);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #707070;
+  outline: none !important;
+}
+
+@media (min-width: 768px) {
+  .pf-close-btn {
+    padding: 10px;
+  }
+}
+
+.pf-close-btn:focus,
+.pf-close-btn:active {
+  outline: none !important;
+}
+
+.pf-close-icon {
+  width: calc((16 / 393) * 100vw);
+  height: calc((16 / 393) * 100vw);
+}
+
+@media (min-width: 768px) {
+  .pf-close-icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* --- CONTENT (Centered) --- */
+.pf-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 calc((32 / 393) * 100vw);
+}
+
+@media (min-width: 768px) {
+  .pf-content {
+    padding: 0 32px;
+  }
+}
+
+.pf-warning-icon-wrapper {
+  color: var(--brand-color);
+  margin-bottom: calc((32 / 393) * 100vw); /* Gap Icon to Title */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .pf-warning-icon-wrapper {
+    margin-bottom: 32px;
+  }
+}
+
+.pf-warning-icon {
+  width: calc((74 / 393) * 100vw);
+  height: calc((66.42 / 393) * 100vw);
+}
+
+@media (min-width: 768px) {
+  .pf-warning-icon {
+    width: 74px;
+    height: 66.42px;
+  }
+}
+
+.pf-title {
+  margin: 0;
+  font-size: calc((32 / 393) * 100vw); /* Changed from 24px to 32px to match other screen titles */
+  font-weight: 600;
+  color: #111111;
+  margin-bottom: calc((16 / 393) * 100vw); /* Gap Title to Subtitle */
+}
+
+@media (min-width: 768px) {
+  .pf-title {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+}
+
+.pf-subtitle {
+  margin: 0;
+  font-size: calc((16 / 393) * 100vw);
+  font-weight: 400;
+  color: #707070;
+  line-height: 1.5;
+  max-width: 80%;
+}
+
+@media (min-width: 768px) {
+  .pf-subtitle {
+    font-size: 16px;
+  }
+}
+
+/* --- FOOTER (Fixed at bottom) --- */
+.pf-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #FAFAFA;
+  z-index: 100;
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.08);
+  padding: calc((16 / 393) * 100vw) calc((16 / 393) * 100vw) calc((32 / 393) * 100vw);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .pf-footer {
+    max-width: 600px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 16px 16px 32px;
+  }
+}
+
+.retry-btn {
+  width: calc((361 / 393) * 100vw); /* Match other button widths */
+  max-width: calc((361 / 393) * 100vw);
+  height: calc((40 / 393) * 100vw);
+  background-color: var(--brand-color);
+  color: #FAFAFA;
+  border: none;
+  border-radius: calc((8 / 393) * 100vw);
+  font-family: 'Outfit', sans-serif;
+  font-size: calc((16 / 393) * 100vw);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none !important;
+}
+
+@media (min-width: 768px) {
+  .retry-btn {
+    width: 361px;
+    max-width: 361px;
+    height: 40px;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+}
+
+.retry-btn:focus,
+.retry-btn:active {
+  outline: none !important;
+}
+
+/* Reset Outlines */
+button:focus,
+button:active {
+  outline: none !important;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}

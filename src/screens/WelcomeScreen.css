@@ -1,0 +1,207 @@
+/* WelcomeScreen.css - Welcome/Landing Screen */
+
+.welcome-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  max-height: 100vh; /* Prevent exceeding viewport */
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* Prevent scrolling */
+  font-family: 'Outfit', sans-serif;
+  touch-action: none; /* Prevent touch scrolling on mobile */
+  overscroll-behavior: none; /* Prevent overscroll bounce */
+}
+
+/* Prevent body scroll when WelcomeScreen is active */
+body.welcome-active {
+  overflow: hidden;
+  height: 100vh;
+  position: fixed; /* Lock body position */
+  width: 100%;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+@media (min-width: 768px) {
+  .welcome-screen {
+    max-width: 600px;
+    margin: 0 auto;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Dark overlay - 25% darkness */
+.welcome-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.25); /* 25% dark */
+  z-index: 1;
+}
+
+/* Content wrapper - optically centered (accounting for button weight) */
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc((24 / 393) * 100vw); /* 24px gap between logo and text group */
+  margin-top: calc((-60 / 393) * 100vw); /* Shift up 60px for optical balance */
+}
+
+@media (min-width: 768px) {
+  .welcome-content {
+    gap: 24px;
+    margin-top: -60px; /* Shift up for optical centering */
+  }
+}
+
+/* Text Group - Welcome + Slogan */
+.welcome-text-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc((8 / 393) * 100vw); /* 8px gap between Welcome and Slogan */
+}
+
+@media (min-width: 768px) {
+  .welcome-text-group {
+    gap: 8px;
+  }
+}
+
+/* Logo Container - 172×172px, brand color, 16px border radius */
+.welcome-logo-container {
+  width: calc((172 / 393) * 100vw);
+  height: calc((172 / 393) * 100vw);
+  background-color: var(--brand-color);
+  border-radius: calc((16 / 393) * 100vw);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .welcome-logo-container {
+    width: 172px;
+    height: 172px;
+    border-radius: 16px;
+  }
+}
+
+.welcome-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Fill container, crop if needed */
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .welcome-logo {
+    /* No padding needed - logo fills container */
+  }
+}
+
+/* Welcome Text - 32px, white, semibold */
+.welcome-title {
+  font-size: calc((32 / 393) * 100vw);
+  font-weight: 600; /* Semibold */
+  color: #FAFAFA;
+  margin: 0; /* No margin - gap handles spacing */
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .welcome-title {
+    font-size: 32px;
+  }
+}
+
+/* Restaurant Slogan - 16px, white, medium */
+.welcome-slogan {
+  font-size: calc((16 / 393) * 100vw);
+  font-weight: 500; /* Medium */
+  color: #FAFAFA;
+  margin: 0;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .welcome-slogan {
+    font-size: 16px;
+  }
+}
+
+/* View Menu Button - Fixed at bottom, 56px from edge */
+.view-menu-btn {
+  position: fixed;
+  bottom: calc((56 / 393) * 100vw); /* 56px from bottom */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  
+  /* Size: 204×44px */
+  width: calc((204 / 393) * 100vw);
+  height: calc((44 / 393) * 100vw);
+  min-height: 44px;
+  
+  /* Background */
+  background-color: var(--brand-color);
+  border: none;
+  border-radius: calc((8 / 393) * 100vw); /* 8px border radius */
+  
+  /* Text styling - 20px, white, semibold */
+  font-family: 'Outfit', sans-serif;
+  font-size: calc((20 / 393) * 100vw);
+  font-weight: 600; /* Semibold */
+  color: #FAFAFA;
+  
+  /* Center text */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .view-menu-btn {
+    bottom: 56px;
+    width: 204px;
+    height: 44px;
+    border-radius: 8px;
+    font-size: 20px;
+  }
+}
+
+.view-menu-btn:hover {
+  transform: translateX(-50%) scale(1.02);
+  opacity: 0.95;
+}
+
+.view-menu-btn:active {
+  transform: translateX(-50%) scale(0.98);
+}
+
+/* Reset outlines */
+button:focus,
+button:active {
+  outline: none !important;
+}
